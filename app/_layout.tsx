@@ -1,24 +1,21 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { View, Text } from "react-native"
+import React from "react"
+import { Link, Slot } from "expo-router"
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+const RootLayout = () => {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <View className="flex-1 w-full">
+      <Slot />
+      <View className="bg-blue-500 w-full p-5 mb-20">
+        <Link href="/home">Home</Link>
+        <Link href={"/test" as any}>Test</Link>
+        <Link href="/test/sample">Sample</Link>
+        <Link href={"/test/hello" as any}>[ID]-hello</Link>
+        <Link href={"/test/1234" as any}>[ID]-1234</Link>
+        <Link href="/login">LoginLink</Link>
+      </View>
+    </View>
+  )
 }
+
+export default RootLayout
